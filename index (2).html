@@ -637,6 +637,35 @@ h1{
   opacity:.8;
 }
 
+/* ---------- status marks ---------- */
+.mark{
+  position:absolute;
+  top:8px;
+  inset-inline-start:8px;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  display:inline-block;
+}
+.mark-busy{background:#C0392B;box-shadow:0 0 0 2px rgba(192,57,43,.18)}
+.mark-study{background:#C8873F;box-shadow:0 0 0 2px rgba(200,135,63,.22)}
+.mark-none{background:transparent;border:1.5px dashed rgba(110,90,76,.45)}
+.legend{
+  list-style:none;
+  display:flex;
+  gap:14px;
+  margin:0 2px 12px;
+  padding:0;
+  font-size:11.5px;
+  color:var(--walnut-soft);
+}
+.legend li{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.legend .mark{position:static}
+
 </style>
 </head>
 <body>
@@ -671,6 +700,11 @@ h1{
       <h2 id="roles-title">الأدوار</h2>
       <p class="hint">دوسي على أي دور تشوفي هو شغال على إيه</p>
     </div>
+    <ul class="legend" aria-label="معنى العلامات">
+      <li><span class="mark mark-busy" aria-hidden="true"></span> مشغول</li>
+      <li><span class="mark mark-study" aria-hidden="true"></span> مذاكرة</li>
+      <li><span class="mark mark-none" aria-hidden="true"></span> فاضية</li>
+    </ul>
     <div class="roles-grid" id="roles-grid" aria-busy="true"></div>
   </section>
 
@@ -1253,6 +1287,20 @@ window.FIGURES = {"business-analyst": "data:image/webp;base64,UklGRmIkAABXRUJQVl
   }
 
   /* ---------- roles ---------- */
+
+  function roleStatus(role) {
+    var now = role.now || '';
+    var st = role.state || '';
+    var noTask = now === '' || now.indexOf('مفيش شغل') !== -1 ||
+      now.indexOf('مفيش بند') !== -1 || now === '—';
+    /* an open task counts whether it is running or waiting on someone */
+    var hasTask = !noTask && st.indexOf('متوقف') === -1;
+    if (hasTask) return 'busy';
+    var learning = companySkillsFor(role).learning.length + addedSkillsFor(role.role).length;
+    if (learning > 0) return 'study';
+    return 'idle';
+  }
+
   function renderRoles(roles) {
     var grid = $('#roles-grid');
     grid.textContent = '';
@@ -1282,7 +1330,13 @@ window.FIGURES = {"business-analyst": "data:image/webp;base64,UklGRmIkAABXRUJQVl
         svg.setAttribute('aria-hidden', 'true');
         fig.appendChild(svg);
       }
-      fig.appendChild(el('span', 'dot'));
+      var st = roleStatus(role);
+      if (st === 'busy' || st === 'study') {
+        var mark = el('span', 'mark mark-' + st);
+        mark.setAttribute('aria-label', st === 'busy' ? 'مشغول' : 'مذاكرة');
+        mark.title = st === 'busy' ? 'مشغول' : 'مذاكرة';
+        fig.appendChild(mark);
+      }
       card.appendChild(fig);
       card.addEventListener('click', function () { openCard(role); });
       grid.appendChild(card);
