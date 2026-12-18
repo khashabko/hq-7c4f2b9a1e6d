@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FBF6EC">
+<title>شركتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF6EC;
+  --cream-2:#F3EADA;
+  --cream-3:#EFE3CF;
+  --walnut:#2E211A;
+  --walnut-soft:#6E5A4C;
+  --oak:#C8873F;
+  --oak-deep:#A2691F;
+  --line:rgba(46,33,26,.12);
+  --line-soft:rgba(46,33,26,.07);
+  --card:#FFFCF6;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(46,33,26,.05), 0 8px 24px -16px rgba(46,33,26,.35);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--cream);
+  color:var(--walnut);
+  font-family:"IBM Plex Sans Arabic", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+.hq-head{
+  max-width:1120px;
+  margin:0 auto;
+  padding:28px 20px 6px;
+}
+.eyebrow{
+  margin:0 0 6px;
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:.12em;
+  color:var(--oak-deep);
+}
+h1{
+  margin:0;
+  font-size:30px;
+  line-height:1.25;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+.lede{
+  margin:8px 0 0;
+  font-size:13.5px;
+  line-height:1.7;
+  color:var(--walnut-soft);
+  max-width:52ch;
+}
+
+.hq-main{
+  max-width:1120px;
+  margin:0 auto;
+  padding:18px 20px 40px;
+}
+
+/* ---------- waiting block ---------- */
+.waiting{
+  background:var(--cream-2);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:18px 18px 6px;
+  margin:0 0 26px;
+  box-shadow:var(--shadow);
+}
+.waiting-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 10px;
+}
+.waiting-head h2{
+  margin:0;
+  font-size:16px;
+  font-weight:700;
+}
+.count{
+  font-size:11.5px;
+  font-weight:600;
+  color:#7A4E12;
+  background:#F7E3C4;
+  border:1px solid rgba(162,105,31,.22);
+  border-radius:999px;
+  padding:1px 9px 2px;
+  line-height:1.6;
+}
+.waiting-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.waiting-list li{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  padding:11px 0;
+  border-top:1px solid var(--line-soft);
+  font-size:14px;
+  line-height:1.65;
+}
+.waiting-list li:first-child{border-top:0}
+.tag{
+  flex:0 0 auto;
+  font-size:11px;
+  font-weight:600;
+  color:var(--oak-deep);
+  background:#FBF0DE;
+  border:1px solid rgba(200,135,63,.35);
+  border-radius:7px;
+  padding:1px 7px 2px;
+  margin-top:3px;
+  white-space:nowrap;
+}
+.waiting-text{flex:1 1 auto;min-width:0}
+
+/* ---------- roles ---------- */
+.roles-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin:0 2px 12px;
+}
+.roles-head h2{
+  margin:0;
+  font-size:16px;
+  font-weight:700;
+}
+.hint{
+  margin:0;
+  font-size:12px;
+  color:var(--walnut-soft);
+}
+.roles-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.role-card{
+  appearance:none;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  width:100%;
+  padding:12px 12px 12px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  font:inherit;
+  color:inherit;
+  text-align:center;
+  cursor:pointer;
+  transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.role-card:hover{border-color:rgba(200,135,63,.55)}
+.role-card:active{transform:scale(.985)}
+.role-card:focus-visible{outline:2px solid var(--oak);outline-offset:3px}
+.role-name{
+  font-size:12.5px;
+  font-weight:600;
+  line-height:1.5;
+  min-height:2.9em;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.figure{
+  position:relative;
+  aspect-ratio:1/1;
+  border-radius:13px;
+  background:linear-gradient(160deg,#F7EDDC 0%,#F1E3CC 100%);
+  border:1px dashed rgba(200,135,63,.45);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.figure svg{
+  width:62%;
+  height:62%;
+  fill:none;
+  stroke:rgba(162,105,31,.5);
+  stroke-width:2.4;
+  stroke-linecap:round;
+}
+.figure .dot{
+  position:absolute;
+  inset-block-end:7px;
+  inset-inline-end:8px;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--oak);
+  opacity:.55;
+}
+
+/* ---------- stamp ---------- */
+.stamp{
+  margin:26px 2px 0;
+  font-size:11.5px;
+  color:var(--walnut-soft);
+  line-height:1.7;
+}
+
+/* ---------- card dialog ---------- */
+.card{
+  border:0;
+  padding:0;
+  background:transparent;
+  max-width:100%;
+  max-height:100%;
+}
+.card::backdrop{background:rgba(46,33,26,.42)}
+.card-inner{background:var(--card)}
+.card{
+  width:100%;
+  margin:auto auto 0;
+}
+.card[open]{
+  background:var(--card);
+  border-radius:22px 22px 0 0;
+  box-shadow:0 -8px 40px -12px rgba(46,33,26,.45);
+  max-height:88vh;
+  overflow:auto;
+  padding:20px 20px calc(22px + env(safe-area-inset-bottom));
+  animation:sheet .22s ease-out;
+}
+@keyframes sheet{from{transform:translateY(14px);opacity:.6}to{transform:none;opacity:1}}
+.card-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+}
+.card-eyebrow{
+  margin:0 0 3px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.1em;
+  color:var(--oak-deep);
+}
+.card-top h2{
+  margin:0;
+  font-size:19px;
+  line-height:1.4;
+  font-weight:700;
+}
+.card-close{
+  appearance:none;
+  flex:0 0 auto;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--cream);
+  color:var(--walnut-soft);
+  font-size:20px;
+  line-height:1;
+  cursor:pointer;
+}
+.card-close:focus-visible{outline:2px solid var(--oak);outline-offset:2px}
+.card-state{margin:12px 0 4px}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:600;
+  border-radius:999px;
+  padding:2px 10px 3px;
+}
+.chip i{
+  width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;
+}
+.chip.working{color:#8A5510;background:#F8E6C9;border:1px solid rgba(162,105,31,.25)}
+.chip.waiting{color:#8A6208;background:#FBF0C9;border:1px solid rgba(160,124,10,.25)}
+.chip.stopped{color:#9A2B2B;background:#FBE4E1;border:1px solid rgba(154,43,43,.22)}
+.chip.done{color:#2C6249;background:#E4F0E8;border:1px solid rgba(44,98,73,.22)}
+.chip.unknown{color:var(--walnut-soft);background:var(--cream-2);border:1px solid var(--line)}
+
+.card-rows{
+  margin:14px 0 0;
+  display:grid;
+  gap:0;
+}
+.card-row{
+  padding:12px 0;
+  border-top:1px solid var(--line-soft);
+}
+.card-row dt{
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--oak-deep);
+  margin:0 0 3px;
+}
+.card-row dd{
+  margin:0;
+  font-size:14.5px;
+  line-height:1.7;
+}
+.card-row dd.empty{color:var(--walnut-soft)}
+
+/* ---------- wide ---------- */
+@media (min-width:640px){
+  .hq-head{padding-top:40px}
+  h1{font-size:36px}
+  .roles-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .role-name{font-size:13px}
+}
+@media (min-width:900px){
+  .roles-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .card[open]{
+    width:560px;
+    margin:auto;
+    border-radius:20px;
+    max-height:82vh;
+    padding:24px 26px 26px;
+    animation:pop .18s ease-out;
+  }
+  @keyframes pop{from{transform:scale(.985);opacity:.5}to{transform:none;opacity:1}}
+  .card::backdrop{background:rgba(46,33,26,.5)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .card[open]{animation:none}
+  .role-card{transition:none}
+}
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ph" viewBox="0 0 100 100">
+    <circle cx="50" cy="35" r="14.5"/>
+    <path d="M23.5 86c0-14.5 11.9-25 26.5-25s26.5 10.5 26.5 25"/>
+  </symbol>
+</svg>
+
+<header class="hq-head">
+  <p class="eyebrow">متابعة الشغل</p>
+  <h1>شركتي</h1>
+  <p class="lede" id="lede">بقرا البورد…</p>
+</header>
+
+<main class="hq-main">
+
+  <section class="waiting" id="waiting" aria-labelledby="waiting-title" hidden>
+    <div class="waiting-head">
+      <h2 id="waiting-title">مستني منك</h2>
+      <span class="count" id="waiting-count"></span>
+    </div>
+    <ul class="waiting-list" id="waiting-list"></ul>
+  </section>
+
+  <section class="roles" aria-labelledby="roles-title">
+    <div class="roles-head">
+      <h2 id="roles-title">الأدوار</h2>
+      <p class="hint">دوسي على أي دور تشوفي هو شغال على إيه</p>
+    </div>
+    <div class="roles-grid" id="roles-grid" aria-busy="true"></div>
+  </section>
+
+  <p class="stamp" id="stamp"></p>
+</main>
+
+<dialog id="card" class="card" aria-labelledby="card-role">
+  <div class="card-top">
+    <div>
+      <p class="card-eyebrow">الدور</p>
+      <h2 id="card-role"></h2>
+    </div>
+    <button class="card-close" id="card-close" type="button" aria-label="قفلي">×</button>
+  </div>
+  <div class="card-state" id="card-state"></div>
+  <dl class="card-rows" id="card-rows"></dl>
+</dialog>
+
+<script>
+/* Board parsing — shared by the page and its tests. No board text lives here. */
+(function (root) {
+  'use strict';
+
+  function gvizToGrid(data) {
+    var t = data && data.table;
+    if (!t) return [];
+    var labels = (t.cols || []).map(function (c) {
+      return c && c.label != null ? String(c.label) : '';
+    });
+    var rows = (t.rows || []).map(function (r) {
+      return (r.c || []).map(function (c) {
+        if (c == null) return '';
+        if (c.f != null) return String(c.f);
+        return c.v == null ? '' : String(c.v);
+      });
+    });
+    var w = labels.length;
+    rows.forEach(function (r) { if (r.length > w) w = r.length; });
+    function pad(a) {
+      var b = a.slice();
+      while (b.length < w) b.push('');
+      return b;
+    }
+    return [pad(labels)].concat(rows.map(pad));
+  }
+
+  function txt(v) { return (v == null ? '' : String(v)).replace(/\u200f|\u200e/g, '').trim(); }
+  function nonEmpty(row) { return (row || []).filter(function (c) { return txt(c) !== ''; }); }
+
+  function findHeaderRow(grid) {
+    for (var i = 0; i < grid.length; i++) {
+      var row = grid[i] || [];
+      for (var c = 0; c < row.length; c++) {
+        if (txt(row[c]) === 'الدور') return { index: i, row: row };
+      }
+    }
+    return null;
+  }
+
+  function colMap(headerRow) {
+    var map = {};
+    for (var c = 0; c < headerRow.length; c++) {
+      var h = txt(headerRow[c]);
+      if (!h) continue;
+      if (h.indexOf('الدور') === 0 && map.role == null) map.role = c;
+      else if (h.indexOf('شغال على') !== -1 && map.now == null) map.now = c;
+      else if (h.indexOf('الحالة') !== -1 && map.state == null) map.state = c;
+      else if (h.indexOf('آخر تحديث') !== -1 && map.updated == null) map.updated = c;
+      else if (h.indexOf('مستني') !== -1 && map.waiting == null) map.waiting = c;
+      else if (h.indexOf('اللي بعده') !== -1 && map.next == null) map.next = c;
+    }
+    if (map.role == null) map.role = 0;
+    return map;
+  }
+
+  function extractWaiting(grid, beforeIndex) {
+    var start = -1;
+    var limit = beforeIndex == null ? grid.length : beforeIndex;
+    for (var i = 0; i < limit; i++) {
+      var row = grid[i] || [];
+      for (var c = 0; c < row.length; c++) {
+        if (txt(row[c]).indexOf('مستني قرارك') !== -1) { start = i; break; }
+      }
+      if (start !== -1) break;
+    }
+    if (start === -1) return [];
+    var out = [];
+    for (var j = start + 1; j < grid.length; j++) {
+      var r = grid[j] || [];
+      var ne = nonEmpty(r);
+      if (!ne.length) break;
+      if (ne.length === 1 && txt(ne[0]).length > 140) break;
+      var line = txt(ne[0]);
+      if (line.indexOf('قرارات') === 0) break;
+      out.push(line);
+    }
+    return out;
+  }
+
+  function extractRoles(grid, header) {
+    var map = colMap(header.row);
+    var out = [];
+    for (var i = header.index + 1; i < grid.length; i++) {
+      var row = grid[i] || [];
+      var ne = nonEmpty(row);
+      if (!ne.length) break;
+      if (ne.length < 2) break;
+      var role = txt(row[map.role]);
+      if (!role) break;
+      out.push({
+        role: role,
+        now: txt(row[map.now]),
+        state: txt(row[map.state]),
+        updated: txt(row[map.updated]),
+        waiting: txt(row[map.waiting]),
+        next: txt(row[map.next])
+      });
+    }
+    return out;
+  }
+
+  function boardStamp(grid) {
+    for (var i = 0; i < Math.min(grid.length, 5); i++) {
+      var row = grid[i] || [];
+      for (var c = 0; c < row.length; c++) {
+        var t = txt(row[c]);
+        if (t.indexOf('آخر تحديث') === 0) {
+          return t.replace(/^آخر تحديث\s*[:：]?\s*/, '');
+        }
+      }
+    }
+    return '';
+  }
+
+  function parse(tabs) {
+    var order = ['التفاصيل', 'نظرة سريعة'];
+    var chosen = null, header = null;
+    for (var i = 0; i < order.length; i++) {
+      var g = tabs[order[i]];
+      if (!g || !g.length) continue;
+      var h = findHeaderRow(g);
+      if (h) { chosen = g; header = h; break; }
+    }
+    if (!chosen) return null;
+    var roles = extractRoles(chosen, header);
+    if (!roles.length) return null;
+    var waiting = extractWaiting(chosen, header.index);
+    if (!waiting.length) {
+      for (var k = 0; k < order.length; k++) {
+        var alt = tabs[order[k]];
+        if (alt && alt !== chosen) {
+          var w = extractWaiting(alt, null);
+          if (w.length) { waiting = w; break; }
+        }
+      }
+    }
+    var stamp = boardStamp(chosen);
+    if (!stamp) {
+      for (var m = 0; m < order.length; m++) {
+        var g2 = tabs[order[m]];
+        if (g2 && g2 !== chosen) { stamp = boardStamp(g2); if (stamp) break; }
+      }
+    }
+    return { roles: roles, waiting: waiting, stamp: stamp };
+  }
+
+  root.BoardParse = { parse: parse, gvizToGrid: gvizToGrid };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* شركتي — reads the work board live. No role names or work text live in this file. */
+(function () {
+  'use strict';
+
+  var SHEET_ID = '1IPdNyfsVx_JVUcZQ2qQ2HXLXyNhmcQlM-4HSKxtWVi4';
+  var TAB_MAIN = 'التفاصيل';
+  var TAB_QUICK = 'نظرة سريعة';
+  var BP = window.BoardParse;
+
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* ---------- loaders ---------- */
+  function loadFromServer() {
+    return fetch('/api/board', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j || !j.tabs) throw new Error('bad payload');
+      return { tabs: j.tabs, fetchedAt: j.fetchedAt };
+    });
+  }
+
+  function loadTabJSONP(name) {
+    return new Promise(function (resolve, reject) {
+      var cb = 'gvizcb_' + Math.random().toString(36).slice(2, 10);
+      var s = document.createElement('script');
+      var timer = setTimeout(function () { done(); reject(new Error('timeout')); }, 15000);
+      function done() {
+        clearTimeout(timer);
+        try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+        if (s.parentNode) s.parentNode.removeChild(s);
+      }
+      window[cb] = function (data) {
+        try { resolve(BP.gvizToGrid(data)); } catch (e) { reject(e); }
+        done();
+      };
+      s.onerror = function () { done(); reject(new Error('script error')); };
+      s.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID +
+        '/gviz/tq?tqx=out:json;responseHandler=' + cb +
+        '&sheet=' + encodeURIComponent(name) + '&_=' + Date.now();
+      document.head.appendChild(s);
+    });
+  }
+
+  function loadFromGoogle() {
+    return Promise.all([loadTabJSONP(TAB_MAIN), loadTabJSONP(TAB_QUICK)]).then(function (grids) {
+      var tabs = {};
+      tabs[TAB_MAIN] = grids[0];
+      tabs[TAB_QUICK] = grids[1];
+      return { tabs: tabs, fetchedAt: new Date().toISOString() };
+    });
+  }
+
+  /* ---------- rendering ---------- */
+  function stateClass(state) {
+    var s = state || '';
+    if (s.indexOf('خلص') !== -1 || s.indexOf('تم') !== -1 || s.indexOf('منته') !== -1) return 'done';
+    if (s.indexOf('متوقف') !== -1 || s.indexOf('واقف') !== -1) return 'stopped';
+    if (s.indexOf('مستني') !== -1) return 'waiting';
+    if (s.indexOf('شغال') !== -1) return 'working';
+    return 'unknown';
+  }
+
+  function chip(state) {
+    var el = document.createElement('span');
+    el.className = 'chip ' + stateClass(state);
+    var dot = document.createElement('i');
+    el.appendChild(dot);
+    el.appendChild(document.createTextNode(state || 'مش محدد'));
+    return el;
+  }
+
+  function timeLabel(iso) {
+    try {
+      var d = iso ? new Date(iso) : new Date();
+      return new Intl.DateTimeFormat('ar-EG', {
+        hour: '2-digit', minute: '2-digit', hour12: true,
+        timeZone: 'Africa/Cairo'
+      }).format(d);
+    } catch (e) { return ''; }
+  }
+
+  function splitTag(line) {
+    var idx = line.indexOf(':');
+    if (idx > 0 && idx <= 14) {
+      return { tag: line.slice(0, idx).trim(), text: line.slice(idx + 1).trim() };
+    }
+    return { tag: '', text: line };
+  }
+
+  function renderWaiting(lines) {
+    var box = $('#waiting');
+    var list = $('#waiting-list');
+    list.textContent = '';
+    if (!lines || !lines.length) { box.hidden = true; return; }
+    box.hidden = false;
+    $('#waiting-count').textContent = lines.length === 1 ? 'قرار واحد' :
+      (lines.length === 2 ? 'قرارين' : lines.length + ' قرارات');
+    lines.forEach(function (line) {
+      var parts = splitTag(line);
+      var li = document.createElement('li');
+      if (parts.tag) {
+        var tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = parts.tag;
+        li.appendChild(tag);
+      }
+      var span = document.createElement('span');
+      span.className = 'waiting-text';
+      span.textContent = parts.text;
+      li.appendChild(span);
+      list.appendChild(li);
+    });
+  }
+
+  function renderRoles(roles) {
+    var grid = $('#roles-grid');
+    grid.textContent = '';
+    grid.setAttribute('aria-busy', 'false');
+    roles.forEach(function (role) {
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'role-card';
+      card.setAttribute('aria-haspopup', 'dialog');
+
+      var name = document.createElement('span');
+      name.className = 'role-name';
+      name.textContent = role.role;
+
+      var fig = document.createElement('span');
+      fig.className = 'figure';
+      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '#ph');
+      svg.appendChild(use);
+      svg.setAttribute('aria-hidden', 'true');
+      fig.appendChild(svg);
+      var dot = document.createElement('span');
+      dot.className = 'dot';
+      fig.appendChild(dot);
+
+      card.appendChild(name);
+      card.appendChild(fig);
+      card.addEventListener('click', function () { openCard(role); });
+      grid.appendChild(card);
+    });
+  }
+
+  var dialog = null;
+  function openCard(role) {
+    dialog = dialog || $('#card');
+    $('#card-role').textContent = role.role;
+    var stateBox = $('#card-state');
+    stateBox.textContent = '';
+    stateBox.appendChild(chip(role.state));
+
+    var rows = $('#card-rows');
+    rows.textContent = '';
+    [
+      ['شغال على إيه دلوقتي', role.now],
+      ['آخر تحديث', role.updated],
+      ['مستني إيه أو مين', role.waiting],
+      ['اللي بعده', role.next]
+    ].forEach(function (pair) {
+      var wrap = document.createElement('div');
+      wrap.className = 'card-row';
+      var dt = document.createElement('dt');
+      dt.textContent = pair[0];
+      var dd = document.createElement('dd');
+      if (pair[1]) { dd.textContent = pair[1]; }
+      else { dd.className = 'empty'; dd.textContent = 'مفيش حاجة متسجلة'; }
+      wrap.appendChild(dt);
+      wrap.appendChild(dd);
+      rows.appendChild(wrap);
+    });
+
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCard() {
+    if (!dialog) return;
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+    document.body.style.overflow = '';
+  }
+
+  function fail(message) {
+    $('#lede').textContent = 'مش قادرة أقرا بورد الشغل دلوقتي.';
+    var grid = $('#roles-grid');
+    grid.textContent = '';
+    grid.setAttribute('aria-busy', 'false');
+    var p = document.createElement('p');
+    p.className = 'stamp';
+    p.textContent = message;
+    grid.appendChild(p);
+    $('#stamp').textContent = 'مفيش أرقام معروضة — الصفحة مش بتعرض بيانات قديمة.';
+  }
+
+  function render(data) {
+    var parsed = BP.parse(data.tabs);
+    if (!parsed) { fail('البورد رجع بس مفيش فيه جدول أدوار أقراه.'); return; }
+    var n = parsed.roles.length;
+    $('#lede').textContent = n + ' دور في الشركة — وكل واحد شغال على حاجة. الصفحة بتقرا البورد نفسه، مش نسخة.';
+    renderWaiting(parsed.waiting);
+    renderRoles(parsed.roles);
+    var parts = [];
+    if (parsed.stamp) parts.push('البورد آخر تحديث ' + parsed.stamp);
+    parts.push('الصفحة قريت البورد الساعة ' + timeLabel(data.fetchedAt));
+    $('#stamp').textContent = parts.join(' · ');
+  }
+
+  function start() {
+    var sameOriginServer = !/github\.io$/.test(location.hostname);
+    var first = sameOriginServer ? loadFromServer() : Promise.reject(new Error('static host'));
+    first.then(render).catch(function () {
+      return loadFromGoogle().then(render);
+    }).catch(function (err) {
+      fail('حاولت مرتين: من السيرفر ومن جوجل مباشرة. ' + (err && err.message ? err.message : ''));
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    $('#card-close').addEventListener('click', closeCard);
+    var d = $('#card');
+    d.addEventListener('cancel', function (e) { e.preventDefault(); closeCard(); });
+    d.addEventListener('click', function (e) {
+      var r = d.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeCard();
+    });
+    start();
+  });
+})();
+
+</script>
+</body>
+</html>
